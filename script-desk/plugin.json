@@ -1,0 +1,34 @@
+{
+  "name": "script-desk",
+  "version": "1.7.0",
+  "description": "Draft narration and shot notes with a live outline.",
+  "extensions": {
+    "dev.openfilm": {
+      "title": {
+        "zh-CN": "脚本文档",
+        "en": "Script Desk"
+      },
+      "summary": {
+        "zh-CN": "多文档脚本、分镜表、2–5 栏排版与独立修订稿。",
+        "en": "Draft narration and shot notes with a live outline."
+      },
+      "permissions": {
+        "files": {
+          "patterns": [
+            "script-desk.html",
+            "assets/script-desk/*.webp",
+            "script-desk-review.json",
+            "script-desk-index.json",
+            "script-desk-doc-*.html",
+            "script-desk-doc-*.json"
+          ],
+          "why": {
+            "zh-CN": "保存文档目录、各份脚本、修订稿和参考图",
+            "en": "Save the script and reference images"
+          }
+        }
+      }
+    }
+  },
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+}

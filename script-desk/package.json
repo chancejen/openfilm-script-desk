@@ -1,0 +1,6 @@
+{
+  "name": "script-desk",
+  "version": "1.7.0",
+  "type": "module",
+  "browser": "host.js"
+}

@@ -1,0 +1,26 @@
+#rail{border:0;box-shadow:none;background:transparent}
+#rail button{width:28px;height:27px;line-height:21px;font-size:17px;color:var(--dim);border:1px solid var(--line);background:var(--paper)}
+#rail button:hover{background:var(--soft);color:var(--blue)}
+#bar,.tablePop{display:block;width:222px;padding:5px 6px;max-height:min(76vh,500px);overflow-y:auto;box-shadow:0 5px 22px #1118271c,0 1px 4px #11182710}
+#bar button.item,.tablePop button.item{display:flex;align-items:center;gap:12px;font-weight:400;text-align:left;width:100%;height:34px;font-size:14px;padding:5px 10px}
+.item span{width:18px;text-align:center;font:17px/1.2 system-ui}
+#bar hr,.tablePop hr{border:none;border-top:1px solid var(--line);margin:5px -6px}
+.formatGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:1px}
+#bar .formatGrid button{padding:0;text-align:center;font-size:16px;height:31px}
+#bar .formatGrid button.on{background:var(--soft);color:var(--blue)}
+.item.sub:after{content:'›';margin-left:auto;color:var(--dim);font-size:20px}
+.mini{display:flex;gap:3px;align-items:center;padding:3px}
+#bar .mini button{width:auto;flex:1;padding:3px 1px;font-size:12px;min-height:23px}
+#ed pre{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:5px}
+#tableHandles .strip{position:fixed;z-index:8;padding:0;transform:translate(-50%,-50%);background:color-mix(in srgb,var(--dim) 17%,var(--paper));border-radius:3px}
+.strip.row{width:10px;cursor:e-resize}.strip.col{height:10px;cursor:s-resize}
+#tableHandles .strip:hover{background:#8eaff9;cursor:pointer}
+#tableHandles .resizeTable{position:fixed;z-index:10;background:var(--paper);border:2px solid #4984fa;width:13px;height:13px;padding:0;transform:translate(-50%,-50%);cursor:nwse-resize;border-radius:3px;touch-action:none}
+#tableHandles .grip{border-radius:5px}
+#tableHandles button.tableMenu{color:#13ad9b;cursor:pointer;font-size:19px}
+#ed [data-picked]{box-shadow:inset 0 0 0 999px #3977ff36;outline:1px solid #3977ff66;outline-offset:-1px}
+#tableHandles .band{display:flex;gap:2px;max-width:calc(100vw - 12px);flex-wrap:wrap;align-items:center}
+.band button{padding:5px 8px}
+.tablePop [role=switch]:after{content:'';margin-left:auto;width:29px;height:17px;border-radius:12px;background:radial-gradient(circle at 8px 50%,white 6px,transparent 7px),#b6bac1}
+.tablePop [aria-checked=true]:after{background:radial-gradient(circle at 21px 50%,white 6px,transparent 7px),#3879ff}
+#ed table th,#ed table td{padding:7px 5px}

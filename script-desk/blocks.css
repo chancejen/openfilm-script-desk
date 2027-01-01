@@ -1,0 +1,18 @@
+#ed table{border-collapse:collapse;table-layout:fixed;width:100%;margin:18px 0;font-size:14px;line-height:1.6}
+#ed td,#ed th{border:1px solid color-mix(in srgb,var(--dim) 42%,transparent);padding:9px 12px;height:42px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+#ed th{background:var(--soft);font-weight:600}
+#ed img{max-width:100%;height:auto;vertical-align:middle;border-radius:5px;cursor:pointer;margin:5px 0}
+[data-active]{outline:2px solid var(--blue);outline-offset:-1px}
+#tools{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;background:var(--soft);padding:5px;font-size:13px}
+#tools:empty{display:none}
+#tools button:hover{background:var(--paper)}
+#tools input{width:110px;margin:0;accent-color:var(--blue)}
+#tools label{display:flex;align-items:center;gap:6px}
+#move{cursor:grab;color:var(--blue);touch-action:none}
+#guide{position:fixed;height:3px;background:var(--blue);pointer-events:none;z-index:10}
+#picker{position:fixed;z-index:4;background:var(--paper);padding:14px;box-shadow:0 4px 24px #0003;border:1px solid var(--line);border-radius:10px}
+#grid{display:grid;grid-template-columns:repeat(8,23px);gap:3px;margin:10px 0}
+#grid button{border-radius:3px;height:23px;border:1px solid var(--line);background:var(--soft)}
+#grid .lit{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 16%,var(--paper))}
+#picker>button{width:100%;background:var(--soft);color:var(--blue)}
+#scroll{min-width:0}#ed{padding-bottom:40px}
