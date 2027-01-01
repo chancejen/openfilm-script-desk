@@ -39,14 +39,11 @@ for(const [label,cmd,hint] of [['𝐁','bold','加粗'],['S̶','strikeThrough','
  control(label,hint,()=>{document.execCommand(cmd,false);change();position()})
 }
 control('↗','添加链接',()=>{bubble.hidden=true;[...menu.children].find(b=>b.textContent.includes('超链接')).click()})
-control('A','文字高亮',()=>{
- if(held.startContainer!==held.endContainer||held.startContainer.nodeType!==3){notify('请选择同一段连续文字来高亮');return}
- const mark=document.createElement('mark')
- if(held.startContainer.parentElement.closest('mark')){
- const old=held.startContainer.parentElement.closest('mark');old.replaceWith(...old.childNodes)
- }else held.surroundContents(mark)
- bubble.hidden=true;change()
-})
+for(const [label,hint,mode] of [['A ▾','字体颜色与背景颜色','fg'],['镜头','镜头说明（不计入口播时长）','shot'],['口播','恢复口播样式','voice'],['高亮块','跨段高亮块','block']]){
+ control(label,hint,()=>{bubble.hidden=true;const r=held.cloneRange()
+  if(mode==='fg'||mode==='bg')pickInk(r,mode);else paintSelection(r,mode)
+ })
+}
 function position(){
  const s=getSelection()
  if(!bar.hidden||!menu.hidden||!s.rangeCount||s.isCollapsed||!ed.contains(s.anchorNode)||!ed.contains(s.focusNode)||!s.toString().trim()||box.open||document.body.classList.contains('grab')){bubble.hidden=true;return}

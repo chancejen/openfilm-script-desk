@@ -1,6 +1,6 @@
 {
   "name": "script-desk",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Draft narration and shot notes with a live outline.",
   "extensions": {
     "dev.openfilm": {
@@ -9,7 +9,7 @@
         "en": "Script Desk"
       },
       "summary": {
-        "zh-CN": "多文档脚本、分镜表、2–5 栏排版与独立修订稿。",
+        "zh-CN": "跨段标注镜头说明，单独估算口播时长。支持自定义色盘、分镜表、AI 引用与画布联动。",
         "en": "Draft narration and shot notes with a live outline."
       },
       "permissions": {

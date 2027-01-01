@@ -64,7 +64,11 @@ function anchorPanel(p,x,y){
  const element=()=>{if(block.nodeType===3){const p=document.createElement('p');block.replaceWith(p);p.append(block);block=p}return block}
  submenu('☰','缩进和对齐',[['减少',()=>adjust(-24)],['增加',()=>adjust(24)],...['左','中','右'].map((v,i)=>[v,()=>document.execCommand(['justifyLeft','justifyCenter','justifyRight'][i])])])
  function adjust(n){const el=element();if(el!==ed)el.style.paddingLeft=Math.min(144,Math.max(0,(parseInt(el.style.paddingLeft)||0)+n))+'px'}
- submenu('◉','颜色',[['默认',()=>element().style.color=''],...['#df4954','#d58b19','#149966','#3874ed','#9563db'].map(c=>[c,()=>{element().style.color=c},c])])
+ item('◉','文字颜色',r=>pickInk(r,'fg'))
+ item('▧','文字底色',r=>pickInk(r,'bg'))
+ item('◇','高亮块',r=>paintSelection(r,'block'))
+ item('▣','镜头说明',r=>paintSelection(r,'shot'))
+ item('T','恢复口播样式',r=>paintSelection(r,'voice'))
  divider(bar)
  item('↺','清除格式',()=>{document.execCommand('removeFormat');if(block.style&&block!==ed){block.style.color='';block.style.textAlign='';block.style.paddingLeft=''}})
  item('✂','剪切',()=>document.execCommand('cut'))

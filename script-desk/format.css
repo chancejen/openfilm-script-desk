@@ -24,3 +24,29 @@
 .tablePop [role=switch]:after{content:'';margin-left:auto;width:29px;height:17px;border-radius:12px;background:radial-gradient(circle at 8px 50%,white 6px,transparent 7px),#b6bac1}
 .tablePop [aria-checked=true]:after{background:radial-gradient(circle at 21px 50%,white 6px,transparent 7px),#3879ff}
 #ed table th,#ed table td{padding:7px 5px}
+
+#inkPicker{width:min(320px,94vw);padding:18px}
+#inkPicker .swatch{height:165px;position:relative;border-radius:7px;cursor:crosshair;touch-action:none;background-image:linear-gradient(transparent,#000),linear-gradient(90deg,#fff,transparent)}
+#inkPicker i{position:absolute;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;width:14px;height:14px;box-shadow:0 0 3px #000;pointer-events:none}
+#inkPicker input[type=range]{appearance:none;width:100%;padding:0;margin:18px 0;height:13px;border:0;border-radius:10px;background:linear-gradient(90deg,red,#ff0,lime,cyan,blue,#f0f,red)}
+#inkPicker input::-webkit-slider-thumb{appearance:none;background:white;box-shadow:0 0 4px #0007;border-radius:50%;width:17px;height:17px}
+#inkPicker .codes,#inkPicker .actions{display:flex;gap:10px;align-items:center}
+#inkPicker .actions{justify-content:flex-end;margin-top:14px}
+#inkPicker .actions button:last-child{background:#3269f5;color:white;padding:7px 17px}
+#inkPicker input[type=text]{width:110px;font:14px monospace;margin:0}
+#inkPicker b{width:32px;height:32px;border-radius:6px;border:1px solid var(--line)}
+#ed{--shot-bg:#e1f2ff;--shot-fg:#125893;--block-bg:#fff2bf;--block-fg:#624600}
+.dark #ed{--shot-bg:#203850;--shot-fg:#a8d9ff;--block-bg:#504120;--block-fg:#ffecae}
+#ed [data-role=shot],#ed [data-band=shot]{background:var(--shot-bg);color:var(--shot-fg)}
+#ed [data-role=block],#ed [data-band=block]{background:var(--block-bg);color:var(--block-fg)}
+#ed [data-band]{padding:7px 14px;border-left:3px solid currentColor;margin-block:0}
+#ed span[data-role]{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding-block:2px}
+#inkPicker{width:min(360px,96vw);max-height:92vh;overflow:auto}
+#inkPicker .tones{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:13px;align-items:center}
+#inkPicker strong{grid-column:span 4;font-size:14px}
+#inkPicker .tones button[data-key]{grid-column:span 4;justify-self:end;font-size:12px}
+#inkPicker .tones .active{background:var(--soft);color:var(--blue)}
+#inkPicker .tones button:not([data-key]){padding:0;height:30px;font-size:18px;border:1px solid var(--line);border-radius:5px}
+#inkPicker .tones button:hover{outline:2px solid var(--blue)}
+#inkPicker h3{border-top:1px solid var(--line);padding-top:13px;font-size:13px;margin-bottom:10px}
+#inkPicker .swatch{height:clamp(80px,21vh,170px)}

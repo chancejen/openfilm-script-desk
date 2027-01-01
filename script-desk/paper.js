@@ -75,7 +75,11 @@ function addLayout(n){
 }
 for(let i=2;i<=5;i++)act(columnPick,i+' 栏',()=>addLayout(i))
 window.flyout('◫　分栏',columnPick)
-act(menu,'◇　高亮块',()=>addLayout(0))
+act(menu,'◇　高亮块',()=>{
+ const s=getSelection()
+ if(!s.isCollapsed&&ed.contains(s.anchorNode)&&ed.contains(s.focusNode))paintSelection(s.getRangeAt(0),'block')
+ else addLayout(0)
+})
 async function flush(){
  clearTimeout(timer);if(dirty&&!busy)await save()
  for(let i=0;i<100&&busy;i++)await new Promise(resolve=>setTimeout(resolve,50))

@@ -8,7 +8,7 @@ $('#theme').onclick=()=>localStorage.deskDark=+document.body.classList.toggle('d
 function clean(html,live=false){
  const t=document.createElement('template');t.innerHTML=html
  for(const e of [...t.content.querySelectorAll('*')]){
- if(!/^(H[234]|PRE|CODE|DIV|P|UL|OL|LI|BR|B|STRONG|I|EM|U|BLOCKQUOTE|A|MARK|S|STRIKE|TABLE|THEAD|TBODY|TFOOT|COLGROUP|COL|TR|TH|TD|IMG)$/.test(e.tagName)){e.replaceWith(...e.childNodes);continue}
+ if(!/^(H[234]|PRE|CODE|DIV|P|UL|OL|LI|BR|B|STRONG|I|EM|U|BLOCKQUOTE|A|SPAN|MARK|S|STRIKE|TABLE|THEAD|TBODY|TFOOT|COLGROUP|COL|TR|TH|TD|IMG)$/.test(e.tagName)){e.replaceWith(...e.childNodes);continue}
  const align=e.style.textAlign, saved={...e.dataset},style=e.style
  const styles=['color','backgroundColor','fontWeight','fontStyle','textDecorationLine','paddingLeft','marginLeft','width'].map(k=>[k,style[k]])
 
@@ -21,6 +21,10 @@ function clean(html,live=false){
  if(k==='width'){if(e.tagName==='TABLE'&&/^\d+(?:\.\d+)?%$/.test(val))e.style.width=Math.max(10,Math.min(300,parseFloat(val)))+'%';continue}
  if(['paddingLeft','marginLeft'].includes(k)&&!/^\d{1,3}px$/.test(val))continue
  if(!/url|var\(|expression/i.test(val))e.style[k]=val
+ }
+ if(e.tagName==='SPAN'){
+  if(saved.ink==='1')e.dataset.ink='1'
+  if(['shot','block'].includes(saved.role))e.dataset.role=saved.role
  }
  if(e.tagName==='TABLE')for(const key of ['headrow','headcol'])if(['0','1'].includes(saved[key]))e.dataset[key]=saved[key]
  if(['left','center','right','justify'].includes(align))e.style.textAlign=align
@@ -38,13 +42,14 @@ function clean(html,live=false){
  return t.innerHTML
 }
 function refresh(){
+ updateBands()
  const nav=$('nav');nav.replaceChildren()
  for(const h of ed.querySelectorAll('h2,h3,h4')){
  const b=document.createElement('button');b.textContent=h.textContent||'未命名章节'
  if(h.tagName==='H3')b.style.paddingLeft='24px'
  b.onclick=()=>{h.scrollIntoView({behavior:'smooth'});if(innerWidth<670)side.hidden=true};nav.append(b)}
  if(!nav.children.length)nav.textContent='添加标题后显示章节'
- const clone=ed.cloneNode(true);clone.querySelectorAll('h2,h3,h4,blockquote,table').forEach(e=>e.remove())
+ const clone=ed.cloneNode(true);clone.querySelectorAll('h2,h3,h4,blockquote,table,span[data-role=shot]').forEach(e=>e.remove())
  const n=clone.textContent.replace(/\s/g,'').length,s=Math.round(n*60/220)
  $('#count').textContent='正文 '+n+' 字　约 '+Math.floor(s/60)+' 分 '+s%60+' 秒'
 }

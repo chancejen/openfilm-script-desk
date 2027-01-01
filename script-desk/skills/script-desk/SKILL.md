@@ -11,3 +11,5 @@ Preserve div data-kind="columns" with two div data-kind="column" children, div d
 For multiple documents, read script-desk-index.json if present. The active field names the selected HTML file. A selected quote may specify another source file: use that explicit file for the quote. The default script remains script-desk.html. Never replace the index or modify review JSON files. Keep all two to five columns, col width percentages and tr heights intact.
 
 For new shot lists use six columns localized for the writer (shot number, image or reference, narration, duration, sound effects, notes) with col width attributes 6.5%, 33.9%, 16.4%, 10.7%, 24.2%, 8.3%. Preserve existing tables, column widths, row heights, header cells and table width styles when editing a script.
+
+Preserve inline span data-ink="1" text colors and background colors and data-role="shot" (camera direction, excluded from spoken time) or "block" (highlight). Preserve partial selections inside paragraphs.
