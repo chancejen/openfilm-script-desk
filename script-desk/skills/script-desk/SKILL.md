@@ -13,3 +13,4 @@ For multiple documents, read script-desk-index.json if present. The active field
 For new shot lists use six columns localized for the writer (shot number, image or reference, narration, duration, sound effects, notes) with col width attributes 6.5%, 33.9%, 16.4%, 10.7%, 24.2%, 8.3%. Preserve existing tables, column widths, row heights, header cells and table width styles when editing a script.
 
 Preserve inline span data-ink="1" text colors and background colors and data-role="shot" (camera direction, excluded from spoken time) or "block" (highlight). Preserve partial selections inside paragraphs.
+Ignore docs with trashed:true in the index. Never delete or modify trashed documents.

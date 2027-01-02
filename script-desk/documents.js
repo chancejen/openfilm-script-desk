@@ -2,7 +2,11 @@ const docList=$('#docs'),newDoc=$('#newdoc'),rootURL=url&&new URL('.',url),index
 let selectedFile='',current='main',entries=[{id:'main',name:'主文档'}],indexTag=null
 function fileName(id){return id==='main'?'script-desk.html':'script-desk-doc-'+id+'.html'}
 function renderDocs(){
- docList.replaceChildren(...entries.map(d=>new Option(d.name,d.id)))
+ $('#trashDoc').disabled=current==='main'
+ $('#trashDoc').title=current==='main'?'主文档保留，切换到其他文档后可删除':'移入回收站'
+ $('#binDoc').disabled=false
+ $('#binDoc').textContent='回收站（'+entries.filter(d=>d.trashed).length+'）'
+ docList.replaceChildren(...entries.filter(d=>!d.trashed).map(d=>new Option(d.name,d.id)))
  docList.value=current;docList.title=docList.selectedOptions[0]?.text||'主文档'
 }
 async function loadIndex(){
@@ -11,6 +15,7 @@ async function loadIndex(){
  if(!r.ok||!r.headers.get('etag'))throw Error('文档列表读取失败')
  const d=await r.json()
  if(!Array.isArray(d.docs)||d.docs[0]?.id!=='main'||!d.docs.every(x=>typeof x.name==='string'&&(x.id==='main'||/^[a-f0-9-]{36}$/.test(x.id))))throw Error('文档目录格式异常')
+ if(d.docs[0].trashed||new Set(d.docs.map(d=>d.id)).size!==d.docs.length)throw Error('文档目录异常')
  entries=d.docs;selectedFile=d.active;indexTag=r.headers.get('etag')
 }
 async function storeIndex(list,id){
@@ -19,7 +24,7 @@ async function storeIndex(list,id){
  if(!r.ok)throw Error(r.status===412?'文档列表已变动，请重新打开插件':'目录未保存，请检查写入权限')
  indexTag=r.headers.get('etag');entries=list;selectedFile=fileName(id)
 }
-async function switchDoc(id,name,rename=false){
+async function switchDoc(id,name,rename=false,operation=null){
  if(window.changingDoc||mode.disabled||!url)return
  window.changingDoc=true;docList.disabled=newDoc.disabled=true
  
@@ -43,7 +48,13 @@ async function switchDoc(id,name,rename=false){
  if(!h||!r.headers.get('etag'))throw Error('文档结构异常，已停止切换')
  data.title=h.textContent;h.remove();data.html=t.innerHTML
  }else if(id!=='main'||r.status!==404)throw Error('文档读取失败')
- if(name||selectedFile!==fileName(id))await storeIndex(name?[...entries,{id,name}]:entries,id)
+ if(operation){
+ const removing=operation==='trash'
+ if(removing&&(current==='main'||id!=='main'))throw Error('主文档不可删除')
+ const target=removing?current:id
+ const list=entries.map(d=>d.id===target?{...d,trashed:removing}:d)
+ await storeIndex(list,id)
+ }else if(name||selectedFile!==fileName(id))await storeIndex(name?[...entries,{id,name}]:entries,id)
  current=id;url=next;tag=r.headers.get('etag');reviewURL=new URL(id==='main'?'script-desk-review.json':'script-desk-doc-'+id+'.json',rootURL)
  revision++;draftTag=null;baseline='';versionAtStart=null;mode.options[1].text='修订'
  displayMode('edit');restore(data);state.textContent=tag?'已保存':'新文档'
@@ -62,6 +73,27 @@ function nameDialog(rename){
 }
 newDoc.onclick=()=>nameDialog(false)
 $('#docname').onclick=()=>nameDialog(true)
+$('#trashDoc').onclick=()=>{
+ if(docList.disabled||current==='main')return
+ const id=current
+ dialog('将「'+docList.title+'」移入回收站？',[],()=>{
+  if(current===id)return switchDoc('main',null,false,'trash')
+ })
+ fields.textContent='可从本项目回收站恢复。文档、修订稿和图片文件仍保留在项目中。'
+}
+$('#binDoc').onclick=()=>{
+ if(docList.disabled)return
+ const deleted=entries.filter(d=>d.trashed)
+ dialog('回收站',[],()=>{})
+ if(!deleted.length)fields.textContent='回收站为空'
+ for(const d of deleted){
+  const b=document.createElement('button')
+  b.type='button';b.textContent='恢复并打开 · '+d.name
+  b.style.cssText='display:block;text-align:left;width:100%;white-space:normal;overflow-wrap:anywhere'
+  b.onclick=()=>{box.close('cancel');switchDoc(d.id,null,false,'restore')}
+  fields.append(b)
+ }
+}
 async function initDocs(){
  await start()
  if(!url||title.disabled)return
@@ -70,7 +102,7 @@ async function initDocs(){
  if(entries[0].name==='主文档'&&title.value)entries[0].name=title.value
  renderDocs()
  const id=entries.find(d=>fileName(d.id)===selectedFile)?.id||localStorage.getItem('current:'+rootURL.href)
- if(id&&id!=='main'&&entries.some(d=>d.id===id))await switchDoc(id)
+ if(id&&id!=='main'&&entries.some(d=>d.id===id&&!d.trashed))await switchDoc(id)
  else await checkDraft()
  docList.disabled=newDoc.disabled=false
  }catch(e){state.textContent=e.message}
